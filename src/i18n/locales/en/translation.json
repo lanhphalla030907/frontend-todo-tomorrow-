@@ -1,0 +1,667 @@
+{
+  "app": {
+    "name": "Tomorrow",
+    "documentTitle": "Tomorrow — Focus on what matters next",
+    "tagline": "Plan clearly. Stay calm. Finish tomorrow's work today.",
+    "workspace": "Workspace",
+    "timezone": "Timezone: {{timezone}}",
+    "loading": "Loading",
+    "verifyingSession": "Verifying your session..."
+  },
+  "common": {
+    "save": "Save",
+    "saving": "Saving...",
+    "create": "Create",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "configure": "Configure",
+    "loading": "Loading...",
+    "search": "Search",
+    "all": "All",
+    "pending": "Pending",
+    "completed": "Completed",
+    "done": "Done",
+    "active": "Active",
+    "signedOut": "Signed out",
+    "signOut": "Sign out",
+    "guest": "Guest",
+    "notSignedIn": "Not signed in",
+    "notSet": "—"
+  },
+  "language": {
+    "label": "Language",
+    "description": "Choose your preferred display language. Changes apply immediately.",
+    "switchAriaLabel": "Change language",
+    "english": "English",
+    "khmer": "ភាសាខ្មែរ",
+    "savedHint": "Your language preference is saved automatically in this browser."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "overview": "Overview",
+    "tasks": "Tasks",
+    "calendar": "Calendar",
+    "notes": "Notes",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "adminSection": "Administration",
+    "adminDashboard": "Admin Dashboard",
+    "userManagement": "User Management",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "bottomNavLabel": "Bottom navigation"
+  },
+  "header": {
+    "searchPlaceholder": "Search tasks and notes...",
+    "notificationsAriaLabel": "Notifications",
+    "signOut": "Sign out"
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to your Tomorrow workspace.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "noAccount": "Don't have an account?",
+      "createOne": "Create one",
+      "errorFallback": "Unable to sign in. Check your credentials."
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "Start organizing your tasks, notes, and reminders.",
+      "nameLabel": "Full name",
+      "namePlaceholder": "Alex Rivera",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Create a strong password",
+      "submit": "Create account",
+      "submitting": "Creating account...",
+      "hasAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "errorFallback": "Unable to create account. Please try again."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "Overview of your tasks, daily progress, and pinned notes.",
+    "viewTasks": "View Tasks",
+    "loadError": "Unable to load dashboard data. Make sure you are signed in and the backend server is running.",
+    "stats": {
+      "totalTasks": "Total Tasks",
+      "pending": "Pending",
+      "completed": "Completed",
+      "overdue": "Overdue"
+    },
+    "dailyProgress": {
+      "title": "Daily Progress",
+      "subtitle": "{{completed}} of {{total}} tasks completed today"
+    },
+    "todayTasks": {
+      "title": "Today's Tasks",
+      "manageAll": "Manage all",
+      "emptyTitle": "No tasks scheduled for today",
+      "emptyDescription": "Your schedule is clear. Add a task to start planning your day."
+    },
+    "upcomingTasks": {
+      "title": "Upcoming Tasks",
+      "emptyTitle": "No upcoming tasks",
+      "emptyDescription": "Upcoming pending tasks will appear here."
+    },
+    "pinnedNotes": {
+      "title": "Pinned Notes",
+      "openNotes": "Open notes",
+      "emptyTitle": "No pinned notes",
+      "emptyDescription": "Pin important notes to keep them handy here."
+    },
+    "analytics": {
+      "activity": {
+        "title": "Task Activity",
+        "description": "Daily tasks created and completed.",
+        "rangeAriaLabel": "Select activity date range",
+        "ranges": {
+          "7d": "7 days",
+          "30d": "30 days",
+          "90d": "90 days"
+        },
+        "series": {
+          "created": "Tasks Created",
+          "completed": "Tasks Completed"
+        },
+        "loading": "Loading task activity...",
+        "error": "Unable to load task activity data.",
+        "emptyTitle": "No task activity yet",
+        "emptyDescription": "Tasks created or completed during this period will appear here."
+      },
+      "status": {
+        "title": "Task Status",
+        "description": "Current distribution across all tasks.",
+        "totalLabel": "Total Tasks",
+        "labels": {
+          "completed": "Completed",
+          "pending": "Pending",
+          "overdue": "Overdue"
+        },
+        "loading": "Loading status distribution...",
+        "error": "Unable to load task status data.",
+        "emptyTitle": "No tasks to analyze",
+        "emptyDescription": "Create tasks to see your status breakdown here."
+      }
+    }
+  },
+  "tasks": {
+    "title": "Tasks",
+    "description": "Plan, filter, and track your upcoming work.",
+    "newTask": "New Task",
+    "form": {
+      "titleLabel": "Task title",
+      "titlePlaceholder": "Finish sprint review",
+      "scheduledLabel": "Scheduled for",
+      "submit": "Create",
+      "submitting": "Saving...",
+      "cancel": "Cancel"
+    },
+    "filters": {
+      "all": "All",
+      "pending": "Pending",
+      "completed": "Completed"
+    },
+    "searchPlaceholder": "Search tasks...",
+    "loadError": "Could not load tasks. Verify your session and backend connection.",
+    "emptyTitle": "No tasks found",
+    "emptyDescription": "Create a task or adjust your filters to see your list.",
+    "markPending": "Mark as pending",
+    "markCompleted": "Mark as completed",
+    "deleteTask": "Delete task",
+    "status": {
+      "completed": "Completed",
+      "pending": "Pending"
+    },
+    "completeModal": {
+      "title": "Complete this task?",
+      "description": "Are you sure you have finished \"{{title}}\"?",
+      "cancel": "Cancel",
+      "confirm": "Yes, Complete",
+      "submitting": "Completing..."
+    },
+    "toasts": {
+      "completed": "Task marked as completed."
+    }
+  },
+  "calendar": {
+    "title": "Calendar",
+    "description": "Browse scheduled tasks by month and day.",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "taskCount_one": "{{count}} task",
+    "taskCount_other": "{{count}} tasks",
+    "scheduledCount": "{{count}} scheduled",
+    "emptyTitle": "No tasks on this day",
+    "emptyDescription": "Select another date or schedule a task from the Tasks page.",
+    "status": {
+      "done": "Done",
+      "pending": "Pending"
+    }
+  },
+  "notes": {
+    "title": "Notes",
+    "description": "Capture ideas, plans, and meeting notes.",
+    "newNote": "New Note",
+    "form": {
+      "titleLabel": "Title",
+      "titlePlaceholder": "Weekly planning",
+      "contentLabel": "Content",
+      "contentPlaceholder": "Write your note...",
+      "submit": "Save Note",
+      "submitting": "Saving...",
+      "cancel": "Cancel"
+    },
+    "searchPlaceholder": "Search notes...",
+    "loadError": "Could not load notes. Verify your session and backend connection.",
+    "emptyTitle": "No notes yet",
+    "emptyDescription": "Create your first note to keep important context alongside your tasks.",
+    "pinnedBadge": "Pinned",
+    "pinNote": "Pin note",
+    "unpinNote": "Unpin note",
+    "deleteNote": "Delete note"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "description": "Manage reminder channels, timing, and Telegram linking.",
+    "loadError": "Could not load notification settings. Verify your session and backend connection.",
+    "preferences": {
+      "title": "Reminder Preferences",
+      "telegramTitle": "Telegram Reminders",
+      "telegramDescription": "Receive upcoming task reminders through your linked Telegram bot.",
+      "telegramAriaLabel": "Enable Telegram reminders",
+      "pushTitle": "Push Notifications",
+      "pushDescription": "Browser notification preference for future Web Push delivery.",
+      "pushAriaLabel": "Enable push notifications",
+      "defaultReminderLabel": "Default reminder (minutes before)",
+      "defaultReminderHint": "Applies to tasks without a custom alert time (1–1440)."
+    },
+    "dailyReminder": {
+      "title": "Daily Incomplete Task Reminder",
+      "description": "Receive one Telegram reminder every day if you still have unfinished tasks scheduled for that day.",
+      "toggleAriaLabel": "Enable daily incomplete task reminder",
+      "timeLabel": "Reminder time",
+      "timezone": "Timezone: Asia/Phnom_Penh (UTC+7)",
+      "statusLabel": "Telegram status",
+      "connected": "Connected",
+      "notConnected": "Not connected",
+      "telegramRequiredHint": "To receive daily reminders, link your Telegram account below and enable Telegram Reminders.",
+      "telegramDisabledHint": "Telegram is linked, but Telegram Reminders are turned off above. Enable them to receive daily reminders.",
+      "saveButton": "Save Changes",
+      "savingButton": "Saving...",
+      "saveSuccess": "Daily reminder settings saved.",
+      "saveError": "Could not save daily reminder settings. Please try again."
+    },
+    "telegram": {
+      "title": "Telegram Connection",
+      "waitingBadge": "Waiting for connection",
+      "connected": "Connected",
+      "notConnected": "Not connected",
+      "instructionsPrefix": "Generate a secure one-time token (valid for 10 minutes), open Telegram, and press",
+      "instructionsButton": "Start",
+      "instructionsSuffix": "to connect your account.",
+      "successMessage": "Telegram connected successfully. You can now receive reminders in Telegram.",
+      "expiredError": "The linking token expired. Generate a new token to continue.",
+      "expiredNotice": "The previous linking token expired. Generate a new token to connect Telegram.",
+      "invalidTokenError": "The server returned an invalid linking token. Please try again.",
+      "generateError": "Could not generate a Telegram link token. Please try again.",
+      "disconnectError": "Could not disconnect Telegram. Please try again.",
+      "generateButton": "Generate Link Token",
+      "generateNewButton": "Generate New Token",
+      "generating": "Generating...",
+      "disconnectButton": "Disconnect Telegram",
+      "disconnecting": "Disconnecting...",
+      "disconnectDialog": {
+        "closeAriaLabel": "Close dialog",
+        "title": "Disconnect Telegram?",
+        "description": "This will unlink your Telegram account and disable Telegram reminders until you connect again.",
+        "cancel": "Cancel",
+        "confirm": "Yes, disconnect"
+      },
+      "tokenCard": {
+        "title": "One-time linking token",
+        "instructionsPrefix": "Open Telegram, press",
+        "instructionsButton": "Start",
+        "instructionsSuffix": "and we'll detect the connection automatically.",
+        "copyAriaLabel": "Copy linking token",
+        "copyButton": "Copy token",
+        "copied": "Copied",
+        "copyError": "Could not copy the token. You can select and copy it manually.",
+        "openTelegram": "Open Telegram & Connect",
+        "expiresAt": "Expires at {{time}}",
+        "polling": "Checking connection every 3 seconds...",
+        "cancel": "Cancel"
+      },
+      "linkedDescription": "Your Telegram account is linked. Disconnect to stop reminders or connect a different account."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Manage your account profile and workspace preferences.",
+    "account": {
+      "title": "Account",
+      "active": "Active",
+      "signedOut": "Signed out",
+      "name": "Name",
+      "email": "Email",
+      "timezone": "Timezone",
+      "signOut": "Sign out"
+    },
+    "language": {
+      "title": "Language"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "configure": "Configure",
+      "description": "Manage Telegram bot linking, reminder lead times, and channel preferences."
+    }
+  },
+  "landing": {
+    "nav": {
+      "home": "Home",
+      "features": "Features",
+      "howItWorks": "How It Works",
+      "about": "About",
+      "login": "Login",
+      "getStarted": "Get Started",
+      "goToDashboard": "Go to Dashboard",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
+    "hero": {
+      "badge": "Personal Task Planner & Telegram Reminders",
+      "headlineLine1": "Plan Today.",
+      "headlineLine2": "Be Ready for Tomorrow.",
+      "description": "Organize your tasks, capture important notes, and get timely Telegram reminders. Everything you need to stay one step ahead.",
+      "primaryCta": "Get Started — It's Free",
+      "secondaryCta": "Explore Features",
+      "dashboardCta": "Go to Dashboard",
+      "trustNote": "Free personal workspace · Instant Telegram reminders after linking"
+    },
+    "preview": {
+      "demoBadge": "Illustrative preview",
+      "windowTitle": "Tomorrow — Workspace Preview",
+      "overviewTitle": "Today's Overview",
+      "overviewSubtitle": "Daily summary of scheduled work",
+      "totalTasks": "Total Tasks",
+      "completedTasks": "Completed",
+      "upcomingTasks": "Upcoming",
+      "activityTitle": "Task Activity",
+      "activityRange": "Last 7 days",
+      "created": "Created",
+      "completed": "Completed",
+      "statusTitle": "Task Status",
+      "statusCompleted": "Completed",
+      "statusPending": "Pending",
+      "statusOverdue": "Overdue",
+      "telegramToastTitle": "Tomorrow Reminder",
+      "telegramToastBody": "Finish project documentation",
+      "telegramToastTime": "In 30 min"
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "Everything You Need to Stay Organized",
+      "description": "Built for calm, focused daily planning — without clutter or unnecessary complexity.",
+      "items": {
+        "tasks": {
+          "title": "Smart Task Management",
+          "description": "Create, edit, complete, and organize your tasks."
+        },
+        "notes": {
+          "title": "Notes & Quick Capture",
+          "description": "Capture important ideas and information without losing them."
+        },
+        "telegram": {
+          "title": "Telegram Reminders",
+          "description": "Connect your Telegram account and receive automatic task reminders."
+        },
+        "calendar": {
+          "title": "Calendar Planning",
+          "description": "See your schedule and upcoming tasks in a calendar."
+        },
+        "analytics": {
+          "title": "Analytics Dashboard",
+          "description": "Understand your productivity through task activity and status charts."
+        },
+        "settings": {
+          "title": "Personal Settings",
+          "description": "Customize reminder preferences, notification settings, and language."
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "How It Works",
+      "title": "Get Started in Three Simple Steps",
+      "description": "Go from scattered ideas to a clear, reminded schedule in minutes.",
+      "steps": {
+        "step1": {
+          "number": "01",
+          "title": "Create Your Account",
+          "description": "Register and access your personal workspace."
+        },
+        "step2": {
+          "number": "02",
+          "title": "Plan Your Tasks",
+          "description": "Create tasks, add notes, and select when you want to complete them."
+        },
+        "step3": {
+          "number": "03",
+          "title": "Get Reminded",
+          "description": "Connect Telegram and receive reminders automatically before scheduled tasks."
+        }
+      }
+    },
+    "telegram": {
+      "eyebrow": "Telegram Integration",
+      "title": "Your Tasks. Your Telegram. Never Miss a Reminder.",
+      "description": "Link your Telegram account once to receive timely task alerts directly inside Telegram. Reminders are sent only after you connect the bot and enable Telegram notifications.",
+      "steps": {
+        "s1": "Open Notification Settings.",
+        "s2": "Click Connect Telegram (Generate Link Token).",
+        "s3": "Open the Telegram bot.",
+        "s4": "Press Start.",
+        "s5": "Return to Tomorrow and confirm the connection.",
+        "s6": "Enable Telegram notifications."
+      },
+      "note": "Requires connecting your Telegram account with the Tomorrow bot first.",
+      "mock": {
+        "botName": "Tomorrow Bot",
+        "botSubtitle": "bot · Reminder preview",
+        "title": "Tomorrow Reminder",
+        "taskLabel": "Task:",
+        "taskName": "Finish project documentation",
+        "message": "Your scheduled task is coming up soon.",
+        "footer": "Open Tomorrow to view your task.",
+        "time": "09:30"
+      }
+    },
+    "showcase": {
+      "eyebrow": "Product Preview",
+      "title": "Start Your Day with a Clear Plan Using Tomorrow",
+      "description": "Explore how Tomorrow brings your dashboard, tasks, calendar, notes, and notification settings together.",
+      "demoDisclaimer": "Sample demonstration data shown for preview purposes.",
+      "tabs": {
+        "dashboard": "Dashboard",
+        "tasks": "Tasks",
+        "calendar": "Calendar",
+        "notes": "Notes",
+        "notifications": "Notifications"
+      },
+      "tasks": {
+        "filterAll": "All",
+        "filterPending": "Pending",
+        "filterCompleted": "Completed",
+        "item1": "Review tomorrow's priorities",
+        "item1Time": "Tomorrow · 09:00",
+        "item2": "Finish project documentation",
+        "item2Time": "Tomorrow · 14:00",
+        "item3": "Prepare weekly meeting notes",
+        "item3Time": "Completed · 17:30",
+        "item4": "Send design feedback",
+        "item4Time": "Tomorrow · 16:00"
+      },
+      "calendar": {
+        "monthTitle": "December 2026",
+        "selectedDate": "Friday, Dec 25",
+        "scheduledLabel": "2 scheduled",
+        "event1": "Finish project documentation",
+        "event1Time": "14:00",
+        "event2": "Weekly planning review",
+        "event2Time": "16:30"
+      },
+      "notes": {
+        "pinned": "Pinned",
+        "note1Title": "Weekly Planning Notes",
+        "note1Body": "Focus on documentation updates and prepare key milestones for next week's check-in.",
+        "note2Title": "Project Checklist",
+        "note2Body": "Confirm reminder lead times, test Telegram bot connection, and review upcoming tasks.",
+        "note3Title": "Ideas to Explore",
+        "note3Body": "Organize recurring Sunday evening review so Monday mornings start clear."
+      },
+      "notifications": {
+        "prefTitle": "Reminder Preferences",
+        "telegramLabel": "Telegram Reminders",
+        "telegramDesc": "Receive alerts through your linked Telegram bot.",
+        "pushLabel": "Push Notifications",
+        "pushDesc": "Browser notification preference for Web Push.",
+        "leadTimeLabel": "Default reminder lead time",
+        "leadTimeValue": "30 min before",
+        "connTitle": "Telegram Connection",
+        "connStatus": "Bot link required",
+        "connDesc": "Generate a secure one-time token in Notification Settings, open the Telegram bot, and press Start."
+      }
+    },
+    "cta": {
+      "title": "Make Tomorrow Easier, Starting Today.",
+      "description": "Start organizing your tasks and never lose track of what matters.",
+      "primaryButton": "Create Your Free Account",
+      "dashboardButton": "Go to Dashboard",
+      "secondaryPrompt": "Already have an account?",
+      "secondaryLink": "Sign in"
+    },
+    "footer": {
+      "description": "A personal task planner and reminder application built to help you plan today and stay ready for tomorrow.",
+      "productHeading": "Product",
+      "accountHeading": "Account",
+      "features": "Features",
+      "howItWorks": "How It Works",
+      "telegram": "Telegram Integration",
+      "login": "Login",
+      "register": "Register",
+      "copyright": "© {{year}} Tomorrow. All rights reserved."
+    }
+  },
+  "admin": {
+    "title": "Admin Analytics",
+    "description": "Platform-wide insights built from real application data.",
+    "loadError": "Unable to load admin analytics. Confirm you have administrator access and the backend is running.",
+    "timezoneNote": "All dates and metrics use Asia/Phnom_Penh local day boundaries.",
+    "rangeAriaLabel": "Select analytics date range",
+    "ranges": {
+      "7d": "7 days",
+      "30d": "30 days",
+      "90d": "90 days"
+    },
+    "kpis": {
+      "totalUsers": {
+        "label": "Total Users",
+        "tooltip": "All registered accounts."
+      },
+      "dau": {
+        "label": "Daily Active Users",
+        "tooltip": "Distinct users with tracked activity today (Asia/Phnom_Penh)."
+      },
+      "newUsersToday": {
+        "label": "New Users Today",
+        "tooltip": "Accounts registered today (Asia/Phnom_Penh)."
+      },
+      "wau": {
+        "label": "Weekly Active Users",
+        "tooltip": "Distinct users with tracked activity in the last 7 local days, including today."
+      },
+      "mau": {
+        "label": "Monthly Active Users",
+        "tooltip": "Distinct users with tracked activity in the last 30 local days, including today."
+      },
+      "totalTasks": {
+        "label": "Total Tasks",
+        "tooltip": "All tasks created across the platform."
+      }
+    },
+    "activityDefinition": {
+      "title": "How DAU, WAU, and MAU are defined",
+      "body": "A user is counted as active when a signed-in account successfully completes a meaningful action — viewing the dashboard, managing tasks, notes, calendar, or notification settings. Authentication requests and admin analytics polling are excluded. Activity timestamps update at most once every 5 minutes per user. DAU, WAU, and MAU count distinct users whose last active timestamp falls within today, the last 7 local days, or the last 30 local days (including today) in Asia/Phnom_Penh. Accounts with no tracked sessions are not counted."
+    },
+    "charts": {
+      "userGrowth": {
+        "title": "User Growth",
+        "description": "New account registrations per day.",
+        "series": {
+          "newUsers": "New Users"
+        },
+        "total": "Total new users",
+        "emptyTitle": "No registrations in this period",
+        "emptyDescription": "New account registrations will appear here as they happen."
+      },
+      "userActivity": {
+        "title": "User Activity",
+        "description": "Distinct active users by day, week, or month.",
+        "granularity": {
+          "daily": "Daily",
+          "weekly": "Weekly",
+          "monthly": "Monthly"
+        },
+        "series": {
+          "daily": "Daily Active",
+          "weekly": "Weekly Active",
+          "monthly": "Monthly Active"
+        },
+        "emptyTitle": "No recorded activity in this period",
+        "emptyDescription": "Active user counts will appear once users interact with the app."
+      },
+      "engagement": {
+        "title": "Engagement",
+        "description": "Content created and tasks completed across the platform.",
+        "series": {
+          "tasksCreated": "Tasks Created",
+          "tasksCompleted": "Tasks Completed",
+          "notesCreated": "Notes Created"
+        },
+        "emptyTitle": "No engagement in this period",
+        "emptyDescription": "Tasks and notes created or completed will appear here."
+      },
+      "loading": "Loading chart data...",
+      "error": "Unable to load chart data.",
+      "bucket": {
+        "date": "Date",
+        "weekStart": "Week of",
+        "month": "Month"
+      }
+    },
+    "users": {
+      "title": "User Management",
+      "description": "Browse registered accounts, activity, and task totals.",
+      "loadError": "Unable to load users. Confirm you have administrator access and the backend is running.",
+      "searchPlaceholder": "Search by name or email...",
+      "searchAriaLabel": "Search users",
+      "activityFilterLabel": "Activity",
+      "activityFilters": {
+        "all": "All users",
+        "7d": "Active last 7 days",
+        "30d": "Active last 30 days"
+      },
+      "sortByLabel": "Sort by",
+      "sortOrderLabel": "Sort order",
+      "sortBy": {
+        "createdAt": "Registration date",
+        "lastActiveAt": "Last active"
+      },
+      "sortOrder": {
+        "asc": "Oldest first",
+        "desc": "Newest first"
+      },
+      "columns": {
+        "name": "Name",
+        "email": "Email",
+        "registered": "Registered",
+        "lastActive": "Last Active",
+        "totalTasks": "Total Tasks",
+        "status": "Status",
+        "role": "Role"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "role": {
+        "ADMIN": "Admin",
+        "USER": "User"
+      },
+      "never": "Never",
+      "pagination": {
+        "summary": "Showing {{from}}–{{to}} of {{total}} users",
+        "previous": "Previous page",
+        "next": "Next page",
+        "page": "Page {{page}} of {{totalPages}}"
+      },
+      "emptyTitle": "No users match your filters",
+      "emptyDescription": "Try a different search term or activity filter.",
+      "clearFilters": "Clear filters"
+    },
+    "accessDenied": {
+      "title": "Administrator access required",
+      "description": "You do not have permission to view this page.",
+      "backToDashboard": "Back to Dashboard"
+    }
+  }
+}
