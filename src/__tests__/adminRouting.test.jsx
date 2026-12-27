@@ -141,7 +141,7 @@ describe('Admin route protection', () => {
     const { getPath } = renderApp('/admin', null);
 
     await waitFor(() => expect(getPath()).toBe('/login'));
-    expect(screen.getByText('Welcome back')).toBeInTheDocument();
+    expect(await screen.findByText('Welcome back')).toBeInTheDocument();
   });
 });
 

@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Tomorrow",
-    "documentTitle": "Tomorrow — Focus on what matters next",
+    "documentTitle": "Tomorrow — Plan Today. Be Ready for Tomorrow.",
     "tagline": "Plan clearly. Stay calm. Finish tomorrow's work today.",
     "workspace": "Workspace",
     "timezone": "Timezone: {{timezone}}",
@@ -43,6 +43,10 @@
     "tasks": "Tasks",
     "calendar": "Calendar",
     "notes": "Notes",
+    "flashcards": "Flashcards",
+    "habits": "Habits",
+    "focus": "Focus",
+    "weeklyReview": "Weekly Review",
     "notifications": "Notifications",
     "settings": "Settings",
     "adminSection": "Administration",
@@ -50,7 +54,16 @@
     "userManagement": "User Management",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
-    "bottomNavLabel": "Bottom navigation"
+    "bottomNavLabel": "Bottom navigation",
+    "home": "Home",
+    "more": "More",
+    "moreSheetTitle": "More",
+    "moreSheetSubtitle": "Every workspace destination in one place",
+    "moreClose": "Close more menu",
+    "moreCurrentLabel": "Current section",
+    "groupOrganize": "ORGANIZE",
+    "groupLearn": "LEARN",
+    "groupPreferences": "PREFERENCES"
   },
   "header": {
     "searchPlaceholder": "Search tasks and notes...",
@@ -198,7 +211,15 @@
     "description": "Browse scheduled tasks by month and day.",
     "previousMonth": "Previous month",
     "nextMonth": "Next month",
-    "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "weekdays": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
     "taskCount_one": "{{count}} task",
     "taskCount_other": "{{count}} tasks",
     "scheduledCount": "{{count}} scheduled",
@@ -211,21 +232,126 @@
   },
   "notes": {
     "title": "Notes",
-    "description": "Capture ideas, plans, and meeting notes.",
+    "description": "Save programming lessons, study notes, ideas, and meeting notes.",
     "newNote": "New Note",
     "form": {
       "titleLabel": "Title",
-      "titlePlaceholder": "Weekly planning",
+      "titlePlaceholder": "JavaScript Closures Explained",
+      "categoryLabel": "Category",
+      "tagsLabel": "Tags",
+      "tagsPlaceholder": "Add a tag and press Enter...",
+      "tagsLimitReached": "Tag limit reached",
+      "tagsHint": "Press Enter or comma to add up to {{max}} tags.",
+      "addTag": "Add tag",
+      "removeTag": "Remove tag {{tag}}",
       "contentLabel": "Content",
       "contentPlaceholder": "Write your note...",
       "submit": "Save Note",
+      "saveChanges": "Save Changes",
       "submitting": "Saving...",
       "cancel": "Cancel"
     },
-    "searchPlaceholder": "Search notes...",
+    "categories": {
+      "PROGRAMMING": "Programming",
+      "STUDY": "Study",
+      "PERSONAL": "Personal",
+      "PROJECT": "Project",
+      "MEETING": "Meeting",
+      "IDEAS": "Ideas",
+      "OTHER": "Other"
+    },
+    "templates": {
+      "label": "Start from a template",
+      "blank": {
+        "title": "Blank Note",
+        "description": "Start with a clean page and format freely."
+      },
+      "learning": {
+        "title": "Learning Note",
+        "description": "Topic, summary, key points, code examples, and review questions.",
+        "sections": {
+          "topic": "Topic",
+          "summary": "Summary",
+          "keyPoints": "Key Points",
+          "codeExamples": "Code Examples",
+          "remember": "Important Things to Remember",
+          "questions": "Review Questions"
+        }
+      },
+      "meeting": {
+        "title": "Meeting Note",
+        "description": "Meeting title, date, participants, decisions, and action items.",
+        "sections": {
+          "meetingTitle": "Meeting Title",
+          "date": "Date",
+          "participants": "Participants",
+          "discussion": "Discussion Points",
+          "decisions": "Decisions",
+          "actionItems": "Action Items"
+        }
+      }
+    },
+    "editor": {
+      "toolbarLabel": "Formatting toolbar",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "heading1": "Heading 1",
+      "heading2": "Heading 2",
+      "heading3": "Heading 3",
+      "bulletList": "Bullet list",
+      "orderedList": "Numbered list",
+      "taskList": "Checklist",
+      "blockquote": "Blockquote",
+      "inlineCode": "Inline code",
+      "codeBlock": "Code block",
+      "horizontalRule": "Horizontal divider",
+      "link": "Add link",
+      "unlink": "Remove link",
+      "linkPlaceholder": "https://example.com",
+      "applyLink": "Apply link"
+    },
+    "filters": {
+      "categoryLabel": "Filter by category",
+      "allCategories": "All categories",
+      "tagsLabel": "Tags:",
+      "clear": "Clear filters"
+    },
+    "sort": {
+      "label": "Sort notes",
+      "updatedAt": "Recently updated",
+      "createdAt": "Recently created",
+      "title": "Alphabetical (A-Z)"
+    },
+    "validation": {
+      "titleRequired": "Please enter a note title.",
+      "contentRequired": "Please write some content for your note."
+    },
+    "detail": {
+      "backToNotes": "Back to Notes",
+      "edit": "Edit",
+      "editTitle": "Edit Note",
+      "delete": "Delete",
+      "createdAt": "Created {{date}}",
+      "updatedAt": "Updated {{date}}",
+      "updateError": "Could not update the note. Please try again.",
+      "notFoundTitle": "Note not found",
+      "notFoundDescription": "This note may have been deleted or you do not have permission to view it."
+    },
+    "deleteModal": {
+      "title": "Delete this note?",
+      "description": "\"{{title}}\" will be permanently deleted. This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete Note",
+      "deleting": "Deleting..."
+    },
+    "searchPlaceholder": "Search notes by title or content...",
     "loadError": "Could not load notes. Verify your session and backend connection.",
+    "createError": "Could not save the note. Please try again.",
     "emptyTitle": "No notes yet",
-    "emptyDescription": "Create your first note to keep important context alongside your tasks.",
+    "emptyDescription": "Create your first note to organize programming lessons, study notes, and ideas.",
+    "emptyFilteredTitle": "No matching notes",
+    "emptyFilteredDescription": "Try adjusting your search, category, or tag filter.",
     "pinnedBadge": "Pinned",
     "pinNote": "Pin note",
     "unpinNote": "Unpin note",
@@ -330,23 +456,27 @@
     "nav": {
       "home": "Home",
       "features": "Features",
-      "howItWorks": "How It Works",
-      "about": "About",
+      "howItWorks": "Workflow",
+      "about": "Product Preview",
+      "telegram": "Telegram",
       "login": "Login",
       "getStarted": "Get Started",
       "goToDashboard": "Go to Dashboard",
       "openMenu": "Open menu",
-      "closeMenu": "Close menu"
+      "closeMenu": "Close menu",
+      "primaryNavigation": "Primary navigation",
+      "mobileNavigation": "Mobile navigation"
     },
     "hero": {
-      "badge": "Personal Task Planner & Telegram Reminders",
+      "badge": "Personal Productivity Workspace",
+      "tagline": "Plan Today. Be Ready for Tomorrow.",
       "headlineLine1": "Plan Today.",
       "headlineLine2": "Be Ready for Tomorrow.",
-      "description": "Organize your tasks, capture important notes, and get timely Telegram reminders. Everything you need to stay one step ahead.",
+      "description": "Tomorrow is your personal productivity workspace. Plan tasks, organize knowledge, build habits, stay focused, track learning progress, and reflect on your growth — all in one place.",
       "primaryCta": "Get Started — It's Free",
       "secondaryCta": "Explore Features",
       "dashboardCta": "Go to Dashboard",
-      "trustNote": "Free personal workspace · Instant Telegram reminders after linking"
+      "trustNote": "Free personal workspace · English & Khmer · Telegram reminders are opt-in"
     },
     "preview": {
       "demoBadge": "Illustrative preview",
@@ -357,7 +487,7 @@
       "completedTasks": "Completed",
       "upcomingTasks": "Upcoming",
       "activityTitle": "Task Activity",
-      "activityRange": "Last 7 days",
+      "activityRange": "Sample weekly activity",
       "created": "Created",
       "completed": "Completed",
       "statusTitle": "Task Status",
@@ -366,12 +496,31 @@
       "statusOverdue": "Overdue",
       "telegramToastTitle": "Tomorrow Reminder",
       "telegramToastBody": "Finish project documentation",
-      "telegramToastTime": "In 30 min"
+      "telegramToastTime": "Sample alert"
+    },
+    "introduction": {
+      "eyebrow": "One Workspace",
+      "title": "Everything for your day, and your growth, in one place",
+      "description": "Tomorrow brings planning, knowledge, habits, deep work, learning, and weekly reflection together so you can move from intention to progress without switching tools.",
+      "pillars": {
+        "plan": {
+          "title": "Plan with clarity",
+          "description": "Turn priorities into scheduled tasks, calendar days, and structured notes."
+        },
+        "build": {
+          "title": "Build consistency",
+          "description": "Track daily habits and run focused Pomodoro or custom sessions against your goals."
+        },
+        "reflect": {
+          "title": "Learn and reflect",
+          "description": "Review spaced-repetition flashcards, weekly insights, and a written weekly reflection."
+        }
+      }
     },
     "features": {
-      "eyebrow": "Features",
+      "eyebrow": "Core Features",
       "title": "Everything You Need to Stay Organized",
-      "description": "Built for calm, focused daily planning — without clutter or unnecessary complexity.",
+      "description": "Ten focused tools grouped around how you actually work — from morning planning to weekly reflection.",
       "items": {
         "tasks": {
           "title": "Smart Task Management",
@@ -397,12 +546,78 @@
           "title": "Personal Settings",
           "description": "Customize reminder preferences, notification settings, and language."
         }
+      },
+      "groups": {
+        "plan": {
+          "label": "PLAN",
+          "title": "Set a clear direction",
+          "items": {
+            "tasks": {
+              "title": "Task Management",
+              "description": "Create, schedule, filter, and complete tasks with due dates and reminders."
+            },
+            "calendar": {
+              "title": "Calendar",
+              "description": "See scheduled tasks by month and day so your week is visible at a glance."
+            },
+            "notes": {
+              "title": "Rich Notes",
+              "description": "Capture ideas in a rich-text editor with templates, tags, code blocks, and pinning."
+            }
+          }
+        },
+        "build": {
+          "label": "BUILD",
+          "title": "Turn intent into routine",
+          "items": {
+            "habits": {
+              "title": "Habit Tracker",
+              "description": "Check in daily, build streaks, and review your consistency by category."
+            },
+            "focus": {
+              "title": "Focus Mode / Pomodoro",
+              "description": "Run Pomodoro or custom focus and break sessions tied to your daily goals."
+            }
+          }
+        },
+        "learnReflect": {
+          "label": "LEARN & REFLECT",
+          "title": "Keep growing",
+          "items": {
+            "flashcards": {
+              "title": "Flashcards / Spaced Repetition",
+              "description": "Review notes as SM-2 spaced-repetition cards with due dates and progress stats."
+            },
+            "weeklyReview": {
+              "title": "Weekly Review",
+              "description": "See tasks, habits, focus, and learning metrics side by side for the selected week."
+            },
+            "weeklyReflection": {
+              "title": "Weekly Reflection",
+              "description": "Record wins, challenges, lessons, improvements, and a 1–5 weekly rating."
+            }
+          }
+        },
+        "stayOnTrack": {
+          "label": "STAY ON TRACK",
+          "title": "Stay aware of what matters",
+          "items": {
+            "telegram": {
+              "title": "Telegram Reminders",
+              "description": "Receive opt-in task, habit, focus, and flashcard reminders in Telegram."
+            },
+            "dashboard": {
+              "title": "Productivity Dashboard & Statistics",
+              "description": "Monitor task activity, completion trends, daily progress, and learning widgets."
+            }
+          }
+        }
       }
     },
     "howItWorks": {
-      "eyebrow": "How It Works",
-      "title": "Get Started in Three Simple Steps",
-      "description": "Go from scattered ideas to a clear, reminded schedule in minutes.",
+      "eyebrow": "Productivity Workflow",
+      "title": "From Daily Plan to Weekly Growth",
+      "description": "Five connected steps that turn tasks into steady progress — with reflection closing the loop.",
       "steps": {
         "step1": {
           "number": "01",
@@ -421,19 +636,70 @@
         }
       }
     },
+    "workflow": {
+      "steps": {
+        "plan": {
+          "number": "01",
+          "title": "Plan",
+          "description": "Set due dates on tasks, map them in the calendar, and capture details in rich notes."
+        },
+        "execute": {
+          "number": "02",
+          "title": "Execute",
+          "description": "Check in on habits and run Pomodoro or custom Focus sessions to get deep work done."
+        },
+        "learn": {
+          "number": "03",
+          "title": "Learn",
+          "description": "Turn study notes into flashcards and review due cards with spaced repetition."
+        },
+        "review": {
+          "number": "04",
+          "title": "Review",
+          "description": "Open Weekly Review to see task, habit, focus, and flashcard insights for the week."
+        },
+        "improve": {
+          "number": "05",
+          "title": "Improve",
+          "description": "Write your Weekly Reflection on wins, challenges, lessons, and what to improve next."
+        }
+      }
+    },
     "telegram": {
       "eyebrow": "Telegram Integration",
-      "title": "Your Tasks. Your Telegram. Never Miss a Reminder.",
-      "description": "Link your Telegram account once to receive timely task alerts directly inside Telegram. Reminders are sent only after you connect the bot and enable Telegram notifications.",
+      "title": "Your Workspace, Delivered to Telegram",
+      "description": "Connect your Telegram account once and enable the settings you want. Tomorrow can then send timely reminders for your tasks, habits, focus sessions, and flashcard reviews.",
       "steps": {
         "s1": "Open Notification Settings.",
         "s2": "Click Connect Telegram (Generate Link Token).",
         "s3": "Open the Telegram bot.",
         "s4": "Press Start.",
         "s5": "Return to Tomorrow and confirm the connection.",
-        "s6": "Enable Telegram notifications."
+        "s6": "Enable the Telegram notifications you want."
       },
-      "note": "Requires connecting your Telegram account with the Tomorrow bot first.",
+      "note": "Telegram notifications are optional: connect your account in Notification Settings and enable the relevant settings to receive them.",
+      "reminders": {
+        "task": {
+          "title": "Task reminders",
+          "description": "Alerts before scheduled tasks using your configured lead time."
+        },
+        "dailyTask": {
+          "title": "Daily incomplete-task reminders",
+          "description": "A scheduled daily summary of tasks still unfinished."
+        },
+        "habit": {
+          "title": "Habit reminders",
+          "description": "Reminders for habits scheduled on a given day."
+        },
+        "focus": {
+          "title": "Focus session completion",
+          "description": "A notification when a focus or break session finishes."
+        },
+        "flashcard": {
+          "title": "Daily flashcard reminders",
+          "description": "A daily nudge when flashcards are due for review."
+        }
+      },
       "mock": {
         "botName": "Tomorrow Bot",
         "botSubtitle": "bot · Reminder preview",
@@ -447,14 +713,19 @@
     },
     "showcase": {
       "eyebrow": "Product Preview",
-      "title": "Start Your Day with a Clear Plan Using Tomorrow",
-      "description": "Explore how Tomorrow brings your dashboard, tasks, calendar, notes, and notification settings together.",
-      "demoDisclaimer": "Sample demonstration data shown for preview purposes.",
+      "title": "A Closer Look Inside Tomorrow",
+      "description": "Explore illustrative previews of your dashboard, planning tools, habits, focus, learning, weekly review, and reminders.",
+      "demoDisclaimer": "Illustrative preview using sample data — not a live account.",
       "tabs": {
         "dashboard": "Dashboard",
         "tasks": "Tasks",
         "calendar": "Calendar",
         "notes": "Notes",
+        "habits": "Habits",
+        "focus": "Focus",
+        "flashcards": "Flashcards",
+        "weeklyReview": "Weekly Review",
+        "weeklyReflection": "Weekly Reflection",
         "notifications": "Notifications"
       },
       "tasks": {
@@ -488,12 +759,88 @@
         "note3Title": "Ideas to Explore",
         "note3Body": "Organize recurring Sunday evening review so Monday mornings start clear."
       },
+      "habits": {
+        "title": "Daily Habits",
+        "subtitle": "Sample week",
+        "weekdays": [
+          "M",
+          "T",
+          "W",
+          "T",
+          "F",
+          "S",
+          "S"
+        ],
+        "h1Title": "Morning reading",
+        "h1Streak": "12-day streak",
+        "h2Title": "Evening walk",
+        "h2Streak": "5-day streak",
+        "completed": "Done",
+        "pending": "Not yet"
+      },
+      "focus": {
+        "title": "Focus Session",
+        "mode": "Pomodoro",
+        "sessionLabel": "Focus",
+        "duration": "25:00",
+        "taskLabel": "Linked task",
+        "taskName": "Finish project documentation",
+        "goalLabel": "Daily goal",
+        "goalValue": "2 / 4 sessions",
+        "breakLabel": "Short break: 5 min"
+      },
+      "flashcards": {
+        "title": "Spaced Repetition",
+        "frontLabel": "Front",
+        "frontText": "What does SM-2 scheduling optimize?",
+        "backLabel": "Back",
+        "backText": "Review intervals and ease factor based on recall quality.",
+        "dueLabel": "Due today",
+        "dueCount": "12 cards",
+        "ratingsLabel": "Review ratings",
+        "ratings": {
+          "again": "Again",
+          "hard": "Hard",
+          "good": "Good",
+          "easy": "Easy"
+        },
+        "stateLabel": "Card state",
+        "stateValue": "Review"
+      },
+      "weeklyReview": {
+        "title": "Weekly Review",
+        "subtitle": "Sample week · Mon–Sun",
+        "tasksLabel": "Tasks completed",
+        "tasksValue": "18 / 24",
+        "habitsLabel": "Habit consistency",
+        "habitsValue": "86%",
+        "focusLabel": "Focus time",
+        "focusValue": "6h 20m",
+        "flashcardsLabel": "Card reviews",
+        "flashcardsValue": "42",
+        "highlightsTitle": "Weekly highlights",
+        "highlight1": "Most productive focus day: Tuesday",
+        "highlight2": "Strongest habit: Morning reading"
+      },
+      "weeklyReflection": {
+        "title": "Weekly Reflection",
+        "ratingLabel": "Weekly rating",
+        "ratingValue": "4 / 5",
+        "winsLabel": "Wins",
+        "winsText": "Shipped the weekly review and reflection flow.",
+        "challengesLabel": "Challenges",
+        "challengesText": "Balancing deep work with meetings.",
+        "lessonsLabel": "Lessons learned",
+        "lessonsText": "Short daily check-ins prevent end-of-week surprises.",
+        "improvementsLabel": "What to improve",
+        "improvementsText": "Block focus time earlier in the week."
+      },
       "notifications": {
         "prefTitle": "Reminder Preferences",
         "telegramLabel": "Telegram Reminders",
         "telegramDesc": "Receive alerts through your linked Telegram bot.",
-        "pushLabel": "Push Notifications",
-        "pushDesc": "Browser notification preference for Web Push.",
+        "pushLabel": "Web Push Preference",
+        "pushDesc": "Saved preference only — browser push delivery is not active yet.",
         "leadTimeLabel": "Default reminder lead time",
         "leadTimeValue": "30 min before",
         "connTitle": "Telegram Connection",
@@ -503,19 +850,20 @@
     },
     "cta": {
       "title": "Make Tomorrow Easier, Starting Today.",
-      "description": "Start organizing your tasks and never lose track of what matters.",
+      "description": "Bring your tasks, notes, habits, focus, learning, and weekly reflection into one calm workspace.",
       "primaryButton": "Create Your Free Account",
       "dashboardButton": "Go to Dashboard",
       "secondaryPrompt": "Already have an account?",
       "secondaryLink": "Sign in"
     },
     "footer": {
-      "description": "A personal task planner and reminder application built to help you plan today and stay ready for tomorrow.",
+      "description": "Tomorrow is your personal productivity workspace — plan today and be ready for tomorrow.",
       "productHeading": "Product",
       "accountHeading": "Account",
       "features": "Features",
-      "howItWorks": "How It Works",
+      "howItWorks": "Workflow",
       "telegram": "Telegram Integration",
+      "preview": "Product Preview",
       "login": "Login",
       "register": "Register",
       "copyright": "© {{year}} Tomorrow. All rights reserved."
@@ -662,6 +1010,496 @@
       "title": "Administrator access required",
       "description": "You do not have permission to view this page.",
       "backToDashboard": "Back to Dashboard"
+    }
+  },
+  "flashcards": {
+    "title": "Flashcards",
+    "description": "Review smarter with spaced repetition powered by your notes.",
+    "startReviewing": "Start Reviewing",
+    "createCard": "New Flashcard",
+    "editCard": "Edit Flashcard",
+    "deleteCard": "Delete Flashcard",
+    "loadError": "Unable to load flashcards. Please try again.",
+    "emptyTitle": "No flashcards yet",
+    "emptyDescription": "Create your first flashcard or link one from a PKM note to start building long-term memory.",
+    "emptyFilteredTitle": "No matching flashcards",
+    "emptyFilteredDescription": "Try clearing your search or adjusting category, state, or tag filters.",
+    "searchPlaceholder": "Search question or answer...",
+    "allCategories": "All categories",
+    "allStates": "All states",
+    "allTags": "All tags",
+    "clearFilters": "Clear filters",
+    "previousPage": "Previous",
+    "nextPage": "Next",
+    "pageIndicator": "Page {{page}} of {{totalPages}}",
+    "linkedNote": "Linked note",
+    "noLinkedNote": "No linked note",
+    "removeNoteLink": "Remove link",
+    "selectNote": "Select a note (optional)",
+    "openNote": "Open note",
+    "dueBadge": "Due",
+    "dueDate": "Due {{date}}",
+    "states": {
+      "NEW": "New",
+      "LEARNING": "Learning",
+      "REVIEW": "Review"
+    },
+    "ratings": {
+      "AGAIN": "Again",
+      "HARD": "Hard",
+      "GOOD": "Good",
+      "EASY": "Easy"
+    },
+    "intervals": {
+      "minutes": "{{count}}m",
+      "days": "{{count}}d"
+    },
+    "stats": {
+      "total": "Total",
+      "new": "New",
+      "learning": "Learning",
+      "review": "Review",
+      "dueToday": "Due today",
+      "overdue": "Overdue",
+      "reviewedToday": "Reviewed today",
+      "totalLapses": "Total lapses",
+      "categoryBreakdown": "By category"
+    },
+    "sections": {
+      "dueNow": "Due for review",
+      "allCards": "All flashcards",
+      "viewAllDue": "Review queue ({{count}})"
+    },
+    "form": {
+      "createTitle": "Create flashcard",
+      "editTitle": "Edit flashcard",
+      "questionLabel": "Question",
+      "questionPlaceholder": "What do you want to recall?",
+      "answerLabel": "Answer",
+      "answerPlaceholder": "Write a clear, concise answer...",
+      "categoryLabel": "Category",
+      "tagsLabel": "Tags",
+      "tagsPlaceholder": "Add tag and press Enter...",
+      "noteLabel": "Linked note",
+      "questionRequired": "Question is required.",
+      "answerRequired": "Answer is required.",
+      "saveError": "Unable to save flashcard. Please try again.",
+      "saveButton": "Save changes",
+      "createButton": "Create flashcard",
+      "saving": "Saving..."
+    },
+    "deleteModal": {
+      "title": "Delete flashcard?",
+      "description": "This will permanently remove the flashcard and its review history.",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "deleting": "Deleting..."
+    },
+    "detail": {
+      "backToList": "Back to Flashcards",
+      "notFoundTitle": "Flashcard not found",
+      "notFoundDescription": "This flashcard may have been deleted or belongs to another account.",
+      "questionLabel": "Question",
+      "answerLabel": "Answer",
+      "metadataTitle": "Scheduling details",
+      "state": "State",
+      "nextDue": "Next due",
+      "easeFactor": "Ease factor",
+      "interval": "Interval",
+      "intervalValue": "{{count}} day(s)",
+      "repetitions": "Repetitions",
+      "lapses": "Lapses",
+      "lastReviewed": "Last reviewed",
+      "never": "Never",
+      "reviewHistoryTitle": "Review history",
+      "reviewHistoryEmpty": "No reviews recorded for this flashcard yet.",
+      "reviewHistoryError": "Unable to load review history. Please try again.",
+      "historyInterval": "Interval: {{from}}d → {{to}}d",
+      "historyEase": "Ease: {{from}} → {{to}}"
+    },
+    "review": {
+      "title": "Review Session",
+      "backToFlashcards": "Back to Flashcards",
+      "progress": "{{reviewed}} reviewed · {{remaining}} remaining",
+      "questionLabel": "Question",
+      "answerLabel": "Answer",
+      "showAnswer": "Show Answer",
+      "flipHint": "Press Space to reveal answer",
+      "rateHint": "Press 1–4 to rate your recall",
+      "submitting": "Saving review...",
+      "reviewError": "Unable to save your review. Please try again.",
+      "conflictError": "This card was reviewed in another tab. Refreshing your queue.",
+      "emptyTitle": "All caught up!",
+      "emptyDescription": "You have no flashcards due for review right now.",
+      "completeTitle": "Session complete!",
+      "completeDescription": "You reviewed {{count}} card(s) in this session. Great work keeping your memory strong.",
+      "loadError": "Unable to load due flashcards. Please try again.",
+      "retry": "Try again"
+    },
+    "dashboardWidget": {
+      "title": "Flashcards",
+      "due": "Due",
+      "learning": "Learning",
+      "new": "New",
+      "startReviewing": "Start Reviewing",
+      "openFlashcards": "View all"
+    },
+    "reminderSettings": {
+      "title": "Daily Flashcard Reminder",
+      "description": "Receive a daily Telegram summary of your due New, Learning, and Review flashcards.",
+      "toggleAriaLabel": "Toggle daily flashcard reminders",
+      "timeLabel": "Flashcard review time",
+      "timezone": "Timezone: Asia/Phnom_Penh",
+      "telegramRequiredHint": "Connect your Telegram account below to receive daily flashcard reminders.",
+      "telegramDisabledHint": "Enable Telegram notifications above to receive daily flashcard reminders.",
+      "saveButton": "Save reminder",
+      "savingButton": "Saving...",
+      "saveSuccess": "Flashcard reminder settings saved.",
+      "saveError": "Unable to save flashcard reminder settings. Please try again.",
+      "invalidTime": "Please enter a valid time in HH:mm format."
+    }
+  },
+  "habits": {
+    "title": "Habits",
+    "description": "Build lasting consistency with daily tracking and streak insights.",
+    "createHabit": "New Habit",
+    "editHabit": "Edit Habit",
+    "archiveHabit": "Archive",
+    "restoreHabit": "Restore",
+    "loadError": "Unable to load habits. Please try again.",
+    "checkInError": "Unable to update check-in. Please try again.",
+    "duplicateCheckInError": "This habit is already checked in for this date.",
+    "emptyTitle": "No habits yet",
+    "emptyDescription": "Create your first habit to start tracking daily progress and building streaks.",
+    "emptyFilteredTitle": "No matching habits",
+    "emptyFilteredDescription": "Try adjusting your search or filter selections.",
+    "emptyTodayTitle": "No habits scheduled today",
+    "emptyTodayDescription": "Enjoy your rest day or create a new daily habit.",
+    "searchPlaceholder": "Search habits...",
+    "allCategories": "All categories",
+    "filterActive": "Active",
+    "filterArchived": "Archived",
+    "filterAll": "All",
+    "clearFilters": "Clear filters",
+    "checkIn": "Check in",
+    "undoCheckIn": "Completed",
+    "optionalNotePlaceholder": "Optional check-in note...",
+    "archivedBadge": "Archived",
+    "reminderBadge": "Reminder {{time}}",
+    "previousPage": "Previous",
+    "nextPage": "Next",
+    "pageIndicator": "Page {{page}} of {{totalPages}}",
+    "sections": {
+      "today": "Today's habits",
+      "allHabits": "All habits"
+    },
+    "stats": {
+      "todayProgress": "Today's progress",
+      "completedCount": "{{completed}} / {{total}} completed",
+      "completionRate": "Completion rate",
+      "currentStreak": "Current streak",
+      "longestStreak": "Longest streak",
+      "totalCompletions": "Total completions",
+      "streakDays": "{{count}} day(s)",
+      "activeHabits": "Active habits"
+    },
+    "categories": {
+      "HEALTH": "Health",
+      "FITNESS": "Fitness",
+      "STUDY": "Study",
+      "PRODUCTIVITY": "Productivity",
+      "MINDFULNESS": "Mindfulness",
+      "FINANCE": "Finance",
+      "PERSONAL": "Personal",
+      "OTHER": "Other"
+    },
+    "frequencies": {
+      "DAILY": "Every day",
+      "SELECTED_DAYS": "Selected days"
+    },
+    "weekdays": {
+      "short": {
+        "0": "Sun",
+        "1": "Mon",
+        "2": "Tue",
+        "3": "Wed",
+        "4": "Thu",
+        "5": "Fri",
+        "6": "Sat"
+      }
+    },
+    "form": {
+      "createTitle": "Create habit",
+      "editTitle": "Edit habit",
+      "titleLabel": "Habit title",
+      "titlePlaceholder": "e.g., Morning walk",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Why does this habit matter?",
+      "categoryLabel": "Category",
+      "iconLabel": "Icon",
+      "colorLabel": "Color",
+      "frequencyLabel": "Frequency",
+      "weekdaysLabel": "Scheduled days",
+      "startDateLabel": "Start date",
+      "reminderEnabledLabel": "Enable reminder time",
+      "reminderTimeLabel": "Reminder time (HH:mm)",
+      "titleRequired": "Habit title is required.",
+      "weekdaysRequired": "Select at least one weekday.",
+      "invalidReminderTime": "Enter a valid time in HH:mm format.",
+      "saveError": "Unable to save habit. Please try again.",
+      "createButton": "Create habit",
+      "saveButton": "Save changes",
+      "saving": "Saving..."
+    },
+    "detail": {
+      "backToList": "Back to Habits",
+      "notFoundTitle": "Habit not found",
+      "notFoundDescription": "This habit may have been deleted or belongs to another account.",
+      "scheduleLabel": "Schedule",
+      "startDateLabel": "Started",
+      "historyTitle": "Completion calendar",
+      "recentActivityTitle": "Recent activity",
+      "recentActivityEmpty": "No completions recorded yet.",
+      "historyError": "Unable to load completion history.",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "legendCompleted": "Completed",
+      "legendMissed": "Missed",
+      "legendUnscheduled": "Unscheduled",
+      "legendFuture": "Future"
+    },
+    "archiveModal": {
+      "title": "Archive habit?",
+      "description": "This habit will be moved to Archived. All historical completions and streak records are preserved.",
+      "cancel": "Cancel",
+      "confirm": "Archive",
+      "archiving": "Archiving..."
+    },
+    "dashboardWidget": {
+      "title": "Habits",
+      "progress": "{{completed}} / {{total}} today",
+      "bestStreak": "Best active streak: {{count}}d",
+      "openHabits": "View habits"
+    }
+  },
+  "focus": {
+    "title": "Focus Mode",
+    "description": "Stay in deep work with Pomodoro and custom focus sessions backed by your daily goals.",
+    "loadError": "Unable to load focus data. Please try again.",
+    "actionError": "Unable to update focus session. Please try again.",
+    "activeConflictError": "Another focus session is already in progress.",
+    "completedBanner": "Session completed! Great focus work.",
+    "interruptedBanner": "Session interrupted and recorded.",
+    "types": {
+      "FOCUS": "Focus",
+      "SHORT_BREAK": "Short Break",
+      "LONG_BREAK": "Long Break"
+    },
+    "modes": {
+      "POMODORO": "Pomodoro",
+      "CUSTOM": "Custom"
+    },
+    "statuses": {
+      "IN_PROGRESS": "In progress",
+      "COMPLETED": "Completed",
+      "INTERRUPTED": "Interrupted"
+    },
+    "controls": {
+      "startFocus": "Start Focus",
+      "startShortBreak": "Start Short Break",
+      "startLongBreak": "Start Long Break",
+      "completeSession": "Complete Session",
+      "interruptSession": "Interrupt Session",
+      "starting": "Starting...",
+      "completing": "Completing...",
+      "interrupting": "Interrupting..."
+    },
+    "timer": {
+      "readyLabel": "Ready to focus",
+      "plannedDuration": "Planned: {{minutes}} min",
+      "linkedTask": "Task: {{title}}",
+      "noLinkedTask": "No task linked"
+    },
+    "config": {
+      "title": "Session setup",
+      "modeLabel": "Focus mode",
+      "pomodoroLabel": "Pomodoro (min)",
+      "shortBreakLabel": "Short break (min)",
+      "longBreakLabel": "Long break (min)",
+      "customLabel": "Custom focus (min)",
+      "durationHint": "Duration must be between 1 and 240 minutes (60–14,400 seconds).",
+      "invalidDuration": "Enter a duration between 1 and 240 minutes.",
+      "taskLabel": "Link a task (optional)",
+      "noTaskOption": "No linked task"
+    },
+    "stats": {
+      "todayMinutes": "Focus today",
+      "completedToday": "Completed sessions",
+      "minutesValue": "{{count}} min",
+      "goalTitle": "Daily goal",
+      "goalProgress": "{{completed}} / {{target}} min",
+      "goalDisabled": "Daily goal disabled",
+      "editGoal": "Edit goal",
+      "saveGoal": "Save",
+      "targetMinutesLabel": "Target (min)",
+      "goalEnabledLabel": "Enabled",
+      "goalSaveError": "Unable to update daily goal.",
+      "goalInvalid": "Target must be between 10 and 720 minutes.",
+      "goalAchieved": "Daily goal achieved!",
+      "goalRemaining": "{{count}} min remaining"
+    },
+    "analytics": {
+      "title": "Focus analytics",
+      "ranges": {
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      },
+      "totalTime": "Total focus",
+      "averageDuration": "Average session",
+      "bestDay": "Most productive day",
+      "topTask": "Most focused task",
+      "byDayTitle": "Focus minutes by day",
+      "byTaskTitle": "Focus time by task",
+      "noTaskData": "No task-linked focus sessions in this range.",
+      "emptyTitle": "No completed focus data",
+      "emptyDescription": "Complete a focus session to see your analytics.",
+      "error": "Unable to load focus analytics."
+    },
+    "taskStats": {
+      "subtitle": "Completed focus sessions for this task",
+      "sessions": "Sessions",
+      "totalTime": "Total",
+      "average": "Average",
+      "lastSession": "Last session: {{date}}",
+      "recentTitle": "Recent sessions",
+      "empty": "No completed focus sessions for this task yet.",
+      "error": "Unable to load task focus statistics.",
+      "startFocus": "Start focus",
+      "viewStats": "View focus stats"
+    },
+    "history": {
+      "title": "Recent sessions",
+      "emptyTitle": "No focus sessions yet",
+      "emptyDescription": "Start a Pomodoro or custom focus session to build your history.",
+      "error": "Unable to load focus session history.",
+      "planned": "Planned",
+      "actual": "Actual",
+      "started": "Started",
+      "notFinished": "—",
+      "previousPage": "Previous",
+      "nextPage": "Next",
+      "pageIndicator": "Page {{page}} of {{totalPages}}"
+    },
+    "notificationSettings": {
+      "title": "Focus Completion Notifications",
+      "description": "Receive a Telegram notification when a focus session, short break, or long break completes.",
+      "toggleAriaLabel": "Toggle focus completion notifications",
+      "telegramRequiredHint": "Connect your Telegram account below to receive focus completion notifications.",
+      "telegramDisabledHint": "Enable Telegram notifications above to receive focus completion notifications."
+    }
+  },
+  "weeklyReview": {
+    "title": "Weekly Review",
+    "description": "Review your week across tasks, habits, focus sessions, and flashcard learning.",
+    "prevWeek": "Previous week",
+    "currentWeek": "Current week",
+    "nextWeek": "Next week",
+    "timezone": "Timezone: {{timezone}}",
+    "loadError": "Unable to load weekly review summary. Please try again.",
+    "retry": "Retry",
+    "emptyTitle": "No activity recorded this week",
+    "emptyDescription": "Complete tasks, habits, focus sessions, or flashcard reviews to see your weekly summary.",
+    "futureBadge": "Upcoming",
+    "tasks": {
+      "title": "Tasks",
+      "totalDue": "Total due",
+      "completed": "Completed",
+      "incomplete": "Incomplete",
+      "overdue": "Overdue",
+      "completionRate": "Completion rate",
+      "scheduledNote": "Completed Tasks by Scheduled Date"
+    },
+    "habits": {
+      "title": "Habits",
+      "scheduled": "Scheduled",
+      "completed": "Completed",
+      "missed": "Missed",
+      "consistency": "Consistency"
+    },
+    "focus": {
+      "title": "Focus",
+      "totalMinutes": "Total focus",
+      "completedSessions": "Completed sessions",
+      "averageDuration": "Avg session",
+      "daysGoalAchieved": "Goal days hit",
+      "goalDisabled": "Goal disabled",
+      "minutesValue": "{{count}} min"
+    },
+    "flashcards": {
+      "title": "Flashcards",
+      "totalReviews": "Total reviews",
+      "uniqueCards": "Unique cards",
+      "ratingsTitle": "Rating distribution"
+    },
+    "insights": {
+      "title": "Weekly highlights",
+      "topFocusDay": "Most productive focus day",
+      "habitConsistency": "Habit consistency",
+      "totalFocus": "Total weekly focus",
+      "flashcardActivity": "Flashcard reviews",
+      "noFocusYet": "No focus recorded"
+    },
+    "charts": {
+      "title": "Daily activity overview",
+      "focusMinutes": "Focus (min)",
+      "tasksCompleted": "Tasks (by scheduled date)",
+      "habitsCompleted": "Habits",
+      "flashcardReviews": "Reviews"
+    },
+    "daily": {
+      "title": "Monday – Sunday breakdown",
+      "dayCol": "Day",
+      "tasksCol": "Tasks (by scheduled date)",
+      "habitsCol": "Habits",
+      "focusCol": "Focus",
+      "reviewsCol": "Reviews"
+    },
+    "reflection": {
+      "title": "Weekly Reflection",
+      "subtitle": "Capture your wins, challenges, lessons, and improvements for this week.",
+      "wins": "Weekly Wins",
+      "winsPlaceholder": "What went well this week?",
+      "challenges": "Challenges",
+      "challengesPlaceholder": "What was difficult or blocked you?",
+      "lessonsLearned": "Lessons Learned",
+      "lessonsLearnedPlaceholder": "What did you learn this week?",
+      "improvements": "What to Improve",
+      "improvementsPlaceholder": "What will you do differently next week?",
+      "weeklyRating": "Weekly Rating",
+      "ratingOption": "{{count}} out of 5",
+      "ratingClear": "Clear rating",
+      "ratingValue": "{{count}} / 5",
+      "start": "Start reflection",
+      "edit": "Edit reflection",
+      "save": "Save reflection",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "delete": "Delete reflection",
+      "deleteConfirmTitle": "Delete this weekly reflection?",
+      "deleteConfirmDescription": "This will permanently remove your reflection for this week.",
+      "confirmDelete": "Yes, delete",
+      "deleting": "Deleting...",
+      "emptyTitle": "No reflection yet",
+      "emptyDescription": "Take a few minutes to reflect on your week and record what went well and what to improve.",
+      "loading": "Loading reflection...",
+      "loadError": "Unable to load your weekly reflection. Please try again.",
+      "saveError": "Unable to save your weekly reflection. Please try again.",
+      "deleteError": "Unable to delete your weekly reflection. Please try again.",
+      "saveSuccess": "Weekly reflection saved.",
+      "deleteSuccess": "Weekly reflection deleted.",
+      "characters": "{{count}} / {{max}}",
+      "notRated": "Not rated"
     }
   }
 }

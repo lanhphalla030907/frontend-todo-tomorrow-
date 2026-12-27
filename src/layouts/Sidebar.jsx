@@ -3,10 +3,14 @@ import {
   BarChart3,
   Bell,
   Calendar,
+  CalendarRange,
   CheckSquare,
+  Flame,
+  Layers,
   LayoutDashboard,
   NotebookPen,
   Settings,
+  Timer,
   Users,
   X,
 } from 'lucide-react';
@@ -24,6 +28,10 @@ const NAV_ITEMS = [
   { labelKey: 'nav.tasks', to: '/tasks', icon: CheckSquare },
   { labelKey: 'nav.calendar', to: '/calendar', icon: Calendar },
   { labelKey: 'nav.notes', to: '/notes', icon: NotebookPen },
+  { labelKey: 'nav.flashcards', to: '/flashcards', icon: Layers },
+  { labelKey: 'nav.habits', to: '/habits', icon: Flame },
+  { labelKey: 'nav.focus', to: '/focus', icon: Timer },
+  { labelKey: 'nav.weeklyReview', to: '/weekly-review', icon: CalendarRange },
   { labelKey: 'nav.notifications', to: '/notifications', icon: Bell },
   { labelKey: 'nav.settings', to: '/settings', icon: Settings },
 ];
@@ -44,7 +52,7 @@ export function Sidebar({ isOpen, onClose }) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 h-screen bg-white border-r border-slate-200/90 flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 h-dvh bg-white border-r border-slate-200/90 flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check, CheckSquare, Plus, Search, Trash2 } from 'lucide-react';
+import { BarChart3, Check, CheckSquare, Plus, Search, Timer, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { apiClient } from '../api/client.js';
 import { formatDateTime } from '../utils/formatters.js';
+import { TaskFocusStatsModal } from '../components/focus/TaskFocusStatsModal.jsx';
 import {
   Badge,
   Button,
@@ -25,6 +27,7 @@ export function TasksPage() {
   const [newTask, setNewTask] = useState({ title: '', scheduledAt: '' });
   const [showForm, setShowForm] = useState(false);
   const [taskToComplete, setTaskToComplete] = useState(null);
+  const [focusStatsTask, setFocusStatsTask] = useState(null);
   const [toastMessage, setToastMessage] = useState('');
 
   const { data, isLoading, isError } = useQuery({
@@ -178,7 +181,7 @@ export function TasksPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t('tasks.searchPlaceholder')}
-              className="w-full h-9 pl-9 pr-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-[#6366F1]/15 focus:border-[#6366F1]"
+              className="w-full min-w-0 h-10 sm:h-9 pl-9 pr-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-base sm:text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-4 focus:ring-[#6366F1]/15 focus:border-[#6366F1]"
             />
           </div>
         </CardContent>
@@ -203,7 +206,7 @@ export function TasksPage() {
               {tasks.map((task) => (
                 <li
                   key={task.id}
-                  className="px-5 py-4 flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors"
+                  className="px-4 sm:px-5 py-4 flex items-center justify-between gap-3 sm:gap-4 hover:bg-slate-50/70 transition-colors"
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <button
@@ -239,6 +242,21 @@ export function TasksPage() {
                     <Button
                       variant="ghost"
                       size="icon"
+                      onClick={() => setFocusStatsTask(task)}
+                      aria-label={t('focus.taskStats.viewStats')}
+                    >
+                      <BarChart3 className="h-4 w-4 text-slate-400 hover:text-[#6366F1]" />
+                    </Button>
+                    <Link
+                      to={`/focus?taskId=${encodeURIComponent(task.id)}`}
+                      aria-label={t('focus.taskStats.startFocus')}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-[#EEF2FF] hover:text-[#4F46E5] transition-colors"
+                    >
+                      <Timer className="h-4 w-4" />
+                    </Link>
+                    <Button
+                      variant="ghost"
+                      size="icon"
                       onClick={() => deleteMutation.mutate(task.id)}
                       aria-label={t('tasks.deleteTask')}
                     >
@@ -257,6 +275,11 @@ export function TasksPage() {
         isSubmitting={toggleMutation.isPending}
         onCancel={handleCancelComplete}
         onConfirm={handleConfirmComplete}
+      />
+
+      <TaskFocusStatsModal
+        task={focusStatsTask}
+        onClose={() => setFocusStatsTask(null)}
       />
 
       <Toast

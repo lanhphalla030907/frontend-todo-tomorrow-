@@ -3,6 +3,17 @@ import { apiClient, refreshAccessToken, setAccessToken } from '../api/client.js'
 
 const AuthContext = createContext(null);
 
+const BOOTSTRAP_RETRY_DELAY_MS = 1500;
+
+function isTransientAuthError(error) {
+  if (!error) return false;
+  if (error.code === 'ERR_NETWORK' || error.code === 'ECONNABORTED') {
+    return true;
+  }
+  const status = error.response?.status;
+  return status === 502 || status === 503 || status === 504;
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   // "initializing" on startup: do not render protected content until
@@ -11,15 +22,16 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let active = true;
+    let retryTimer = null;
 
-    async function bootstrapSession() {
+    async function restoreSession(canRetry) {
       try {
         // On a full page refresh the access token is memory-only and is gone.
         // Restore the session deterministically via the HttpOnly refresh cookie.
         // Uses the shared single-flight refresh so a StrictMode double-mount or
         // any concurrent 401-triggered refresh cannot rotate the same single-use
         // refresh token twice (which would revoke the session).
-        const newAccessToken = await refreshAccessToken();
+        await refreshAccessToken();
 
         const meResponse = await apiClient.get('/auth/me', {
           _skipAuthRefresh: true,
@@ -29,22 +41,36 @@ export function AuthProvider({ children }) {
           setUser(meResponse.data?.user ?? null);
           setStatus('authenticated');
         }
-      } catch {
+      } catch (error) {
+        if (!active) return;
+
+        // Retry once on transient network failures or Render cold-start gateway
+        // errors so temporary blips do not immediately bounce users to /login.
+        if (canRetry && isTransientAuthError(error)) {
+          retryTimer = window.setTimeout(() => {
+            if (active) {
+              restoreSession(false);
+            }
+          }, BOOTSTRAP_RETRY_DELAY_MS);
+          return;
+        }
+
         // Only treat as unauthenticated when this bootstrap attempt is still
         // the active one. (React StrictMode mounts/unmounts effects once in dev.)
-        if (active) {
-          // refreshAccessToken() already clears the in-memory token on failure,
-          // but keep this defensive so auth state is always consistent.
-          setAccessToken(null);
-          setUser(null);
-          setStatus('unauthenticated');
-        }
+        // refreshAccessToken() already clears the in-memory token on failure,
+        // but keep this defensive so auth state is always consistent.
+        setAccessToken(null);
+        setUser(null);
+        setStatus('unauthenticated');
       }
     }
 
-    bootstrapSession();
+    restoreSession(true);
     return () => {
       active = false;
+      if (retryTimer !== null) {
+        window.clearTimeout(retryTimer);
+      }
     };
   }, []);
 

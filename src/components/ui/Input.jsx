@@ -17,7 +17,7 @@ export const Input = forwardRef(function Input(
       <input
         ref={ref}
         id={id}
-        className={`w-full h-10 px-3.5 rounded-xl bg-white border text-sm text-[#0F172A] placeholder:text-slate-400 transition-all duration-150 focus:outline-none focus:ring-4 focus:ring-[#6366F1]/15 focus:border-[#6366F1] ${
+        className={`w-full min-w-0 h-10 px-3.5 rounded-xl bg-white border text-base sm:text-sm text-[#0F172A] placeholder:text-slate-400 transition-all duration-150 focus:outline-none focus:ring-4 focus:ring-[#6366F1]/15 focus:border-[#6366F1] ${
           error ? 'border-rose-300 focus:border-rose-400 focus:ring-rose-100' : 'border-slate-200 hover:border-slate-300'
         } ${className}`}
         {...props}
@@ -46,7 +46,7 @@ export const Textarea = forwardRef(function Textarea(
         ref={ref}
         id={id}
         rows={rows}
-        className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#0F172A] placeholder:text-slate-400 transition-all duration-150 focus:outline-none focus:ring-4 focus:ring-[#6366F1]/15 focus:border-[#6366F1] resize-y ${
+        className={`w-full min-w-0 px-3.5 py-2.5 rounded-xl bg-white border text-base sm:text-sm text-[#0F172A] placeholder:text-slate-400 transition-all duration-150 focus:outline-none focus:ring-4 focus:ring-[#6366F1]/15 focus:border-[#6366F1] resize-y ${
           error ? 'border-rose-300 focus:border-rose-400 focus:ring-rose-100' : 'border-slate-200 hover:border-slate-300'
         } ${className}`}
         {...props}

@@ -164,12 +164,12 @@ export function AdminUsersPage() {
               ))}
             </div>
 
-            <div className="inline-flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <select
                 value={sortBy}
                 onChange={(event) => setSortBy(event.target.value)}
                 aria-label={t('admin.users.sortByLabel')}
-                className="h-9 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-medium text-[#0F172A] focus:outline-none focus:ring-4 focus:ring-[#6366F1]/15 focus:border-[#6366F1] cursor-pointer"
+                className="h-10 sm:h-9 rounded-xl border border-slate-200 bg-white px-2.5 text-base sm:text-xs font-medium text-[#0F172A] focus:outline-none focus:ring-4 focus:ring-[#6366F1]/15 focus:border-[#6366F1] cursor-pointer"
               >
                 <option value="createdAt">
                   {t('admin.users.sortBy.createdAt')}
@@ -182,7 +182,7 @@ export function AdminUsersPage() {
                 value={sortOrder}
                 onChange={(event) => setSortOrder(event.target.value)}
                 aria-label={t('admin.users.sortOrderLabel')}
-                className="h-9 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-medium text-[#0F172A] focus:outline-none focus:ring-4 focus:ring-[#6366F1]/15 focus:border-[#6366F1] cursor-pointer"
+                className="h-10 sm:h-9 rounded-xl border border-slate-200 bg-white px-2.5 text-base sm:text-xs font-medium text-[#0F172A] focus:outline-none focus:ring-4 focus:ring-[#6366F1]/15 focus:border-[#6366F1] cursor-pointer"
               >
                 <option value="desc">{t('admin.users.sortOrder.desc')}</option>
                 <option value="asc">{t('admin.users.sortOrder.asc')}</option>

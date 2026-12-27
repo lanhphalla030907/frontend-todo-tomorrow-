@@ -30,7 +30,7 @@ export function CompleteTaskModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="complete-task-modal-title"
@@ -47,7 +47,7 @@ export function CompleteTaskModal({
         }}
       />
 
-      <div className="relative w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-[0_20px_40px_-12px_rgba(15,23,42,0.25)] p-5 sm:p-6 space-y-5">
+      <div className="relative w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white border border-slate-200 shadow-[0_20px_40px_-12px_rgba(15,23,42,0.25)] p-5 sm:p-6 space-y-5">
         <div className="flex items-start gap-3.5">
           <div className="h-10 w-10 rounded-xl bg-[#EEF2FF] text-[#6366F1] flex items-center justify-center shrink-0">
             <CheckCircle2 className="h-5 w-5" />

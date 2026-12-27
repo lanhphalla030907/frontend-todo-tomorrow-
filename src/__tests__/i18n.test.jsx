@@ -61,7 +61,7 @@ describe('i18n configuration and translation parity', () => {
     );
 
     expect(screen.getByText('Dashboard')).toBeInTheDocument();
-    expect(screen.getByText('Overview')).toBeInTheDocument();
+    expect(screen.getByText('Home')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /change language/i }));
     await act(async () => {
@@ -72,7 +72,7 @@ describe('i18n configuration and translation parity', () => {
     expect(document.documentElement.lang).toBe('km');
     expect(window.localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('km');
     expect(screen.getByText('ផ្ទាំងគ្រប់គ្រង')).toBeInTheDocument();
-    expect(screen.getByText('ទិដ្ឋភាពទូទៅ')).toBeInTheDocument();
+    expect(screen.getByText('ទំព័រដើម')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /ប្តូរភាសា/i }));
     await act(async () => {

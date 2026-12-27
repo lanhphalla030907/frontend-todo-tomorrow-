@@ -5,13 +5,21 @@ import { AdminDashboardPage } from './pages/AdminDashboardPage.jsx';
 import { AdminUsersPage } from './pages/AdminUsersPage.jsx';
 import { CalendarPage } from './pages/CalendarPage.jsx';
 import { DashboardPage } from './pages/DashboardPage.jsx';
+import { FlashcardDetailPage } from './pages/FlashcardDetailPage.jsx';
+import { FlashcardReviewPage } from './pages/FlashcardReviewPage.jsx';
+import { FlashcardsPage } from './pages/FlashcardsPage.jsx';
+import { FocusPage } from './pages/FocusPage.jsx';
+import { HabitDetailPage } from './pages/HabitDetailPage.jsx';
+import { HabitsPage } from './pages/HabitsPage.jsx';
 import { LandingPage } from './pages/LandingPage.jsx';
 import { LoginPage } from './pages/LoginPage.jsx';
+import { NoteDetailPage } from './pages/NoteDetailPage.jsx';
 import { NotesPage } from './pages/NotesPage.jsx';
 import { NotificationsPage } from './pages/NotificationsPage.jsx';
 import { RegisterPage } from './pages/RegisterPage.jsx';
 import { SettingsPage } from './pages/SettingsPage.jsx';
 import { TasksPage } from './pages/TasksPage.jsx';
+import { WeeklyReviewPage } from './pages/WeeklyReviewPage.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 import { AdminRoute } from './components/AdminRoute.jsx';
 import { GuestRoute } from './components/GuestRoute.jsx';
@@ -54,6 +62,38 @@ export default function App() {
         <Route
           path="/notes"
           element={<ProtectedRoute><NotesPage /></ProtectedRoute>}
+        />
+        <Route
+          path="/notes/:id"
+          element={<ProtectedRoute><NoteDetailPage /></ProtectedRoute>}
+        />
+        <Route
+          path="/flashcards"
+          element={<ProtectedRoute><FlashcardsPage /></ProtectedRoute>}
+        />
+        <Route
+          path="/flashcards/review"
+          element={<ProtectedRoute><FlashcardReviewPage /></ProtectedRoute>}
+        />
+        <Route
+          path="/flashcards/:id"
+          element={<ProtectedRoute><FlashcardDetailPage /></ProtectedRoute>}
+        />
+        <Route
+          path="/habits"
+          element={<ProtectedRoute><HabitsPage /></ProtectedRoute>}
+        />
+        <Route
+          path="/habits/:id"
+          element={<ProtectedRoute><HabitDetailPage /></ProtectedRoute>}
+        />
+        <Route
+          path="/focus"
+          element={<ProtectedRoute><FocusPage /></ProtectedRoute>}
+        />
+        <Route
+          path="/weekly-review"
+          element={<ProtectedRoute><WeeklyReviewPage /></ProtectedRoute>}
         />
         <Route
           path="/notifications"

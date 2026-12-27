@@ -7,7 +7,7 @@ export function AuthLayout() {
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-center items-center px-4 py-12 relative">
+    <div className="min-h-dvh bg-[#F8FAFC] flex flex-col justify-center items-center px-4 py-12 relative overflow-x-clip">
       <div className="absolute top-4 right-4 sm:top-6 sm:right-6">
         <LanguageSwitcher variant="compact" />
       </div>

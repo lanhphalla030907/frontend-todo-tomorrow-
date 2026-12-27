@@ -7,8 +7,10 @@ import {
   Clock,
   Copy,
   ExternalLink,
+  Layers,
   Link2,
   Loader2,
+  Timer,
   Unlink,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -53,6 +55,9 @@ export function NotificationsPage() {
   const [dailyEnabledDraft, setDailyEnabledDraft] = useState(null);
   const [dailyTimeDraft, setDailyTimeDraft] = useState(null);
   const [dailyFeedback, setDailyFeedback] = useState(null);
+  const [flashcardEnabledDraft, setFlashcardEnabledDraft] = useState(null);
+  const [flashcardTimeDraft, setFlashcardTimeDraft] = useState(null);
+  const [flashcardFeedback, setFlashcardFeedback] = useState(null);
   const [now, setNow] = useState(Date.now());
   const expiryTimeoutRef = useRef(null);
   const copyResetRef = useRef(null);
@@ -217,6 +222,65 @@ export function NotificationsPage() {
     dailySaveMutation.mutate({
       dailyReminderEnabled: dailyEnabled,
       dailyReminderTime: dailyTime,
+    });
+  };
+
+  const savedFlashcardEnabled =
+    data?.flashcardReminderEnabled !== undefined
+      ? Boolean(data.flashcardReminderEnabled)
+      : true;
+  const savedFlashcardTime = data?.flashcardReminderTime || '09:00';
+  const flashcardEnabled =
+    flashcardEnabledDraft !== null
+      ? flashcardEnabledDraft
+      : savedFlashcardEnabled;
+  const flashcardTime =
+    flashcardTimeDraft !== null ? flashcardTimeDraft : savedFlashcardTime;
+  const isFlashcardTimeValid = /^([01]\d|2[0-3]):[0-5]\d$/.test(flashcardTime);
+  const hasFlashcardChanges =
+    Boolean(data) &&
+    (flashcardEnabled !== savedFlashcardEnabled ||
+      flashcardTime !== savedFlashcardTime);
+
+  const flashcardSaveMutation = useMutation({
+    mutationFn: async (payload) =>
+      apiClient.patch('/notification-settings', payload),
+    onMutate: () => {
+      setFlashcardFeedback(null);
+    },
+    onSuccess: (response) => {
+      const updated = response?.data?.data;
+      if (updated) {
+        queryClient.setQueryData(['notification-settings'], updated);
+      }
+      setFlashcardEnabledDraft(null);
+      setFlashcardTimeDraft(null);
+      setFlashcardFeedback({
+        type: 'success',
+        messageKey: 'flashcards.reminderSettings.saveSuccess',
+      });
+      queryClient.invalidateQueries({ queryKey: ['notification-settings'] });
+    },
+    onError: () => {
+      setFlashcardFeedback({
+        type: 'error',
+        messageKey: 'flashcards.reminderSettings.saveError',
+      });
+    },
+  });
+
+  const handleSaveFlashcardReminder = () => {
+    if (
+      !hasFlashcardChanges ||
+      !isFlashcardTimeValid ||
+      flashcardSaveMutation.isPending ||
+      isLoading
+    ) {
+      return;
+    }
+    flashcardSaveMutation.mutate({
+      flashcardReminderEnabled: flashcardEnabled,
+      flashcardReminderTime: flashcardTime,
     });
   };
 
@@ -460,7 +524,7 @@ export function NotificationsPage() {
                   setDailyFeedback(null);
                   setDailyTimeDraft(e.target.value);
                 }}
-                className="block w-full h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-[#0F172A] shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#6366F1]/20 focus-visible:border-[#6366F1] disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed"
+                className="block w-full min-w-0 h-10 rounded-xl border border-slate-200 bg-white px-3 text-base sm:text-sm text-[#0F172A] shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#6366F1]/20 focus-visible:border-[#6366F1] disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed"
               />
               <p className="text-xs text-slate-500">
                 {t('notifications.dailyReminder.timezone')}
@@ -516,6 +580,229 @@ export function NotificationsPage() {
                   : t('notifications.dailyReminder.saveButton')}
               </Button>
             </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <Layers className="h-4 w-4 text-[#6366F1] shrink-0" />
+              <h2 className="text-sm font-semibold text-[#0F172A]">
+                {t('flashcards.reminderSettings.title')}
+              </h2>
+            </div>
+            <Badge
+              tone={isLinked ? 'success' : 'neutral'}
+              className="shrink-0"
+            >
+              {isLinked
+                ? t('notifications.dailyReminder.connected')
+                : t('notifications.dailyReminder.notConnected')}
+            </Badge>
+          </CardHeader>
+          <CardContent className="space-y-5">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-medium text-[#0F172A]">
+                  {t('flashcards.reminderSettings.title')}
+                </p>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {t('flashcards.reminderSettings.description')}
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={flashcardEnabled}
+                aria-label={t('flashcards.reminderSettings.toggleAriaLabel')}
+                disabled={flashcardSaveMutation.isPending || isLoading}
+                onClick={() => {
+                  setFlashcardFeedback(null);
+                  setFlashcardEnabledDraft(!flashcardEnabled);
+                }}
+                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#6366F1]/30 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                  flashcardEnabled ? 'bg-[#6366F1]' : 'bg-slate-200'
+                }`}
+              >
+                <span
+                  className={`inline-block h-4 w-4 rounded-full bg-white shadow-xs transition-transform duration-150 ${
+                    flashcardEnabled ? 'translate-x-6' : 'translate-x-1'
+                  }`}
+                />
+              </button>
+            </div>
+
+            <div className="border-t border-slate-100 pt-5 max-w-xs space-y-1.5">
+              <label
+                htmlFor="flashcard-reminder-time"
+                className="block text-sm font-medium text-[#0F172A]"
+              >
+                {t('flashcards.reminderSettings.timeLabel')}
+              </label>
+              <input
+                id="flashcard-reminder-time"
+                type="time"
+                value={flashcardTime}
+                disabled={
+                  !flashcardEnabled ||
+                  flashcardSaveMutation.isPending ||
+                  isLoading
+                }
+                onChange={(e) => {
+                  setFlashcardFeedback(null);
+                  setFlashcardTimeDraft(e.target.value);
+                }}
+                className="block w-full min-w-0 h-10 rounded-xl border border-slate-200 bg-white px-3 text-base sm:text-sm text-[#0F172A] shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#6366F1]/20 focus-visible:border-[#6366F1] disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed"
+              />
+              <p className="text-xs text-slate-500">
+                {t('flashcards.reminderSettings.timezone')}
+              </p>
+              {!isFlashcardTimeValid && (
+                <p className="text-xs text-rose-600">
+                  {t('flashcards.reminderSettings.invalidTime')}
+                </p>
+              )}
+            </div>
+
+            {!isLinked && (
+              <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800 flex items-start gap-2">
+                <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
+                <span>
+                  {t('flashcards.reminderSettings.telegramRequiredHint')}
+                </span>
+              </div>
+            )}
+
+            {isLinked && !data?.telegramEnabled && (
+              <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800 flex items-start gap-2">
+                <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
+                <span>
+                  {t('flashcards.reminderSettings.telegramDisabledHint')}
+                </span>
+              </div>
+            )}
+
+            {flashcardFeedback && (
+              <div
+                role={flashcardFeedback.type === 'error' ? 'alert' : 'status'}
+                aria-live="polite"
+                className={`rounded-xl border px-4 py-3 text-sm flex items-start gap-2 ${
+                  flashcardFeedback.type === 'error'
+                    ? 'border-rose-200 bg-rose-50 text-rose-700'
+                    : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                }`}
+              >
+                {flashcardFeedback.type === 'error' ? (
+                  <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
+                ) : (
+                  <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0" />
+                )}
+                <span>{t(flashcardFeedback.messageKey)}</span>
+              </div>
+            )}
+
+            <div className="flex items-center justify-end border-t border-slate-100 pt-4">
+              <Button
+                type="button"
+                onClick={handleSaveFlashcardReminder}
+                disabled={
+                  !hasFlashcardChanges ||
+                  !isFlashcardTimeValid ||
+                  flashcardSaveMutation.isPending ||
+                  isLoading
+                }
+              >
+                {flashcardSaveMutation.isPending
+                  ? t('flashcards.reminderSettings.savingButton')
+                  : t('flashcards.reminderSettings.saveButton')}
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <Timer className="h-4 w-4 text-[#6366F1] shrink-0" />
+              <h2 className="text-sm font-semibold text-[#0F172A]">
+                {t('focus.notificationSettings.title')}
+              </h2>
+            </div>
+            <Badge
+              tone={isLinked ? 'success' : 'neutral'}
+              className="shrink-0"
+            >
+              {isLinked
+                ? t('notifications.dailyReminder.connected')
+                : t('notifications.dailyReminder.notConnected')}
+            </Badge>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-medium text-[#0F172A]">
+                  {t('focus.notificationSettings.title')}
+                </p>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {t('focus.notificationSettings.description')}
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={
+                  data?.focusNotificationEnabled !== undefined
+                    ? Boolean(data.focusNotificationEnabled)
+                    : true
+                }
+                aria-label={t('focus.notificationSettings.toggleAriaLabel')}
+                disabled={updateMutation.isPending || isLoading}
+                onClick={() => {
+                  const current =
+                    data?.focusNotificationEnabled !== undefined
+                      ? Boolean(data.focusNotificationEnabled)
+                      : true;
+                  updateMutation.mutate({
+                    focusNotificationEnabled: !current,
+                  });
+                }}
+                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#6366F1]/30 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                  (data?.focusNotificationEnabled !== undefined
+                    ? Boolean(data.focusNotificationEnabled)
+                    : true)
+                    ? 'bg-[#6366F1]'
+                    : 'bg-slate-200'
+                }`}
+              >
+                <span
+                  className={`inline-block h-4 w-4 rounded-full bg-white shadow-xs transition-transform duration-150 ${
+                    (data?.focusNotificationEnabled !== undefined
+                      ? Boolean(data.focusNotificationEnabled)
+                      : true)
+                      ? 'translate-x-6'
+                      : 'translate-x-1'
+                  }`}
+                />
+              </button>
+            </div>
+
+            {!isLinked && (
+              <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800 flex items-start gap-2">
+                <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
+                <span>
+                  {t('focus.notificationSettings.telegramRequiredHint')}
+                </span>
+              </div>
+            )}
+
+            {isLinked && !data?.telegramEnabled && (
+              <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800 flex items-start gap-2">
+                <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
+                <span>
+                  {t('focus.notificationSettings.telegramDisabledHint')}
+                </span>
+              </div>
+            )}
           </CardContent>
         </Card>
 
@@ -614,7 +901,7 @@ export function NotificationsPage() {
 
             {confirmDisconnect && isLinked && (
               <div
-                className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="disconnect-telegram-title"
@@ -625,7 +912,7 @@ export function NotificationsPage() {
                   aria-label={t('notifications.telegram.disconnectDialog.closeAriaLabel')}
                   onClick={handleCancelDisconnect}
                 />
-                <div className="relative w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-[0_20px_40px_-12px_rgba(15,23,42,0.25)] p-5 space-y-4">
+                <div className="relative w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white border border-slate-200 shadow-[0_20px_40px_-12px_rgba(15,23,42,0.25)] p-5 space-y-4">
                   <div>
                     <p id="disconnect-telegram-title" className="text-base font-semibold text-[#0F172A]">
                       {t('notifications.telegram.disconnectDialog.title')}
